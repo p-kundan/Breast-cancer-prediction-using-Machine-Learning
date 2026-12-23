@@ -35,18 +35,22 @@ Exploratory Data Analysis (EDA)
 
 Computed the pairwise Pearson correlation matrix and removed highly correlated features (\(r > 0.92\)), reducing the dataset from 31 features down to 22 predictors (23 columns total including diagnosis).
 
-Pipeline & Methodology
+# Pipeline & Methodology
 
 1. Data Cleaning & Encoding:
 	• Dropped the non-predictive id column.
 	• Encoded the target column diagnosis (M \(\rightarrow \) 1, B \(\rightarrow \) 0).
+
 2. Multicollinearity Reduction (Feature Selection):
 	• Filtered out redundant predictors with correlation \(>0.92\), retaining 22 independent features.
+
 3. Train / Test Split & Scaling:
 	• Split data into 80% training (455 samples) and 20% testing (114 samples) (random_state=0).
 	• Standardized features using StandardScaler fit strictly on the training set.
+
 4. Model Training & Hyperparameter Tuning:
 	• Tuned hyperparameters via GridSearchCV for SVM, Decision Tree, and Gradient Boosting, and evaluated 7 models using accuracy, confusion matrices, precision/recall/F1-score, and ROC-AUC curves.
+
 5. Model Serialization:
 	• Exported the top-performing tuned Support Vector Classifier (SVC(C=15, gamma=0.01, probability=True)) to brest_cancer.pkl.
 
@@ -80,10 +84,12 @@ Best Model Confusion Matrix (Tuned SVM)
 Repository Structure
 
 Show Code
-Download diagram SVG
+![alt text](images/diagram_(2).svg) 
 
-Setup & Installation
 
+----------------------------------------------------------------------------------------------------------------------------------------
+
+# Setup & Installation
 
 1. Clone the Repository
 
@@ -95,11 +101,11 @@ cd <REPO_FOLDER>
 2. Create & Activate a Virtual Environment
 
 bash
-# Windows (Git Bash)
+### Windows (Git Bash)
 py -3.11 -m venv .venv
 source .venv/Scripts/activate
 
-# macOS / Linux
+### macOS / Linux
 python3 -m venv .venv
 source .venv/bin/activate
 
