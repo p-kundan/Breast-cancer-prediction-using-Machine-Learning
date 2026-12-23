@@ -1,5 +1,3 @@
-# Breast-cancer-prediction-using-Machine-Learning
-
 Breast Cancer Diagnosis Classification
 
 A machine learning classification pipeline to predict whether a breast mass is Malignant (M = 1) or Benign (B = 0) using cell nucleus features from digitized fine needle aspirate (FNA) images.
@@ -15,13 +13,35 @@ Dataset Summary
 • Original Features: 32 columns (id, diagnosis, and 30 numeric cell nucleus measurements across mean, standard error, and worst/largest values)
 • Missing Values: None (0 nulls across all columns)
 
+Exploratory Data Analysis (EDA)
+
+
+1. Target Class Distribution (M = 1, B = 0)
+![alt text](images/image-1.png)
+
+2. Missing Values Check
+
+![alt text](images/image.png)
+
+
+3. Feature Density Distributions (30 Features)
+
+![alt text](images/image3.png)
+
+
+4. Correlation Heatmap & Multicollinearity Filtering
+
+![alt text](images/image-2.png)
+
+Computed the pairwise Pearson correlation matrix and removed highly correlated features (\(r > 0.92\)), reducing the dataset from 31 features down to 22 predictors (23 columns total including diagnosis).
+
 Pipeline & Methodology
 
 1. Data Cleaning & Encoding:
 	• Dropped the non-predictive id column.
 	• Encoded the target column diagnosis (M \(\rightarrow \) 1, B \(\rightarrow \) 0).
 2. Multicollinearity Reduction (Feature Selection):
-	• Computed the pairwise Pearson correlation matrix and removed features with correlation \(>0.92\), reducing the dataset from 31 features down to 22 predictors (23 columns total including diagnosis).
+	• Filtered out redundant predictors with correlation \(>0.92\), retaining 22 independent features.
 3. Train / Test Split & Scaling:
 	• Split data into 80% training (455 samples) and 20% testing (114 samples) (random_state=0).
 	• Standardized features using StandardScaler fit strictly on the training set.
@@ -50,6 +70,13 @@ Rank	Model	Test Accuracy
 	Decision Tree Classifier	92.98%
 
 
+ROC-AUC Curve Comparison
+
+![alt text](images/image4.png)
+
+Best Model Confusion Matrix (Tuned SVM)
+![alt text](images/image5.png)
+
 Repository Structure
 
 Show Code
@@ -61,9 +88,9 @@ Setup & Installation
 1. Clone the Repository
 
 bash
-git clone <YOUR_REPOSITORY_URL>
-cd <YOUR_REPO_FOLDER>
-Use code with caution.
+git clone <REPOSITORY_URL>
+cd <REPO_FOLDER>
+
 
 2. Create & Activate a Virtual Environment
 
@@ -75,14 +102,14 @@ source .venv/Scripts/activate
 # macOS / Linux
 python3 -m venv .venv
 source .venv/bin/activate
-Use code with caution.
+
 
 3. Install Dependencies
 
 bash
 pip install numpy pandas seaborn matplotlib missingno scikit-learn xgboost ipykernel
-Use code with caution.
+
 
 4. Run the Notebook
 
-Open the .ipynb file in VS Code or JupyterLab, select the .venv Python kernel, and run all cells from top to bottom. (Note: On GitHub, if notebook widget outputs do not render automatically, view the notebook via nbviewer.org.)
+Open the .ipynb file in VS Code or JupyterLab, select the .venv Python kernel, and run all cells from top to bottom. (Note: On GitHub, if notebook outputs do not render automatically, view the notebook via nbviewer.org.)
